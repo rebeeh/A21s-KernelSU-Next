@@ -55,7 +55,9 @@ jobs:
 
       - name: Configure Kernel
         run: |
+          export PATH="$(pwd)/toolchain/clang-r416183b/bin:${PATH}"
           cp configs/a21s_ksu_defconfig a21s-kernel/.config
+          make -C a21s-kernel ARCH=arm64 LLVM=1 LLVM_IAS=1 olddefconfig
 
       - name: Build Kernel Image
         run: |
@@ -130,6 +132,7 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
+          name: ${{ github.ref_name }}
           files: |
             out/*.zip
             out/*.img

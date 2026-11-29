@@ -52,11 +52,12 @@ export CROSS_COMPILE=aarch64-linux-gnu-
 
 cd "${KERNEL_DIR}"
 
-# Ensure .config exists
+# Ensure .config exists and sync any new symbols non-interactively
 if [ ! -f "${KERNEL_DIR}/.config" ]; then
     echo "[+] Installing validated defconfig from configs/a21s_ksu_defconfig..."
     cp "${CONFIG_FILE}" "${KERNEL_DIR}/.config"
 fi
+make olddefconfig
 
 # Step 1: Kernel Compilation
 echo "[+] Step 1: Compiling kernel Image using $(nproc) threads..."

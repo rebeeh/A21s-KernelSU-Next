@@ -93,7 +93,7 @@ python3 build.py report-issue
 
 Using [`Dockerfile`](../Dockerfile) and [`docker-compose.yml`](../docker-compose.yml) eliminates host OS library and OpenSSL discrepancies:
 
-1. Place your baseline LineageOS 24 `boot.img` in the repository root.
+1. Place your baseline LineageOS 24 `boot.img` in the repository root *(or use [`python3 build.py docker-build`](../build.py) if you only want `out/Image` + `AnyKernel3.zip`, since `docker compose` expects `./boot.img` to exist as a file)*.
 2. Build and compile:
    ```bash
    docker compose up --build
