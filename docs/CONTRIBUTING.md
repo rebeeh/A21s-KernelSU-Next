@@ -109,6 +109,13 @@ Confirm relevant items on physical hardware before marking a PR ready:
 - Prefix PR titles clearly: `[feat]`, `[fix]`, `[build]`, `[docs]`, `[refactor]`, or `[port]`.
 - Summarize what changed, why, which `SM-A217*` variant + kernel build you tested on, and link related issues (`Fixes #<number>`).
 
+> [!TIP]
+> **Release Title Convention (Maintainers):** When tagging a new release, use an annotated tag whose subject describes the release changes — for example:
+> ```bash
+> git tag -a v1.3.0 -m "v1.3.0 — Upstream Kernel Security Bump & SUSFS Update"
+> ```
+> [`.github/workflows/build-kernel.yml`](../.github/workflows/build-kernel.yml) automatically reads the tag subject (or falls back to `<tag> — <commit subject>`) as the GitHub Release title.
+
 ---
 
 ## Porting to Other Devices
